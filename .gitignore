@@ -1,0 +1,21 @@
+# Environment files
+.env
+**/.env
+
+# Maven generated files
+**/target/
+
+# Generated OpenMRS modules
+**/custom-modules/*.omod
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
