@@ -124,3 +124,14 @@ jobs:
       - name: Scan repository for exposed secrets
         run: gitleaks git . --redact --exit-code 1
 
+      - name: Generate Gitleaks report
+        if: always()
+        run: gitleaks git . --report-format json --report-path gitleaks-report.json --redact
+
+      - name: Upload Gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-report
+          path: gitleaks-report.json
+
