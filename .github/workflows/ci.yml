@@ -90,6 +90,7 @@ jobs:
         run: >
           mvn -B -ntp
           org.owasp:dependency-check-maven:9.2.0:check
+          -DnvdApiKey="${{ secrets.NVD_API_KEY }}"
           -DfailBuildOnCVSS=7
 
       - name: Upload dependency scan report
@@ -99,6 +100,7 @@ jobs:
           name: dependency-check-report
           path: openmrs-module-appointmentscheduling-master/target/dependency-check-report.html
           if-no-files-found: ignore
+
 
   secret-scan:
     name: Secret scanning
@@ -110,7 +112,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install Gitleaks
+        run: |
+          VERSION=8.24.2
+          curl -sSfL \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" \
+            -o gitleaks.tar.gz
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+
       - name: Scan repository for exposed secrets
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gitleaks git . --redact --exit-code 1
+
