@@ -1,0 +1,116 @@
+
+name: OpenMRS Appointment Scheduling - Secure CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: secure-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  build-and-test:
+    name: Build and automated tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: openmrs-module-appointmentscheduling-master
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Configure Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Build and run tests
+        run: mvn -B -ntp clean verify
+
+      - name: Generate CycloneDX SBOM
+        if: success()
+        run: >
+          mvn -B -ntp
+          org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom
+
+      - name: Upload SBOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyclonedx-sbom
+          path: |
+            openmrs-module-appointmentscheduling-master/target/bom.json
+            openmrs-module-appointmentscheduling-master/target/bom.xml
+          if-no-files-found: warn
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: openmrs-module-appointmentscheduling-master/**/target/surefire-reports/
+          if-no-files-found: ignore
+
+  dependency-scan:
+    name: Dependency vulnerability scan
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: openmrs-module-appointmentscheduling-master
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Configure Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Scan dependencies with OWASP Dependency-Check
+        run: >
+          mvn -B -ntp
+          org.owasp:dependency-check-maven:9.2.0:check
+          -DfailBuildOnCVSS=7
+
+      - name: Upload dependency scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-check-report
+          path: openmrs-module-appointmentscheduling-master/target/dependency-check-report.html
+          if-no-files-found: ignore
+
+  secret-scan:
+    name: Secret scanning
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan repository for exposed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
