@@ -85,6 +85,17 @@ jobs:
           distribution: temurin
           java-version: '8'
           cache: maven
+        
+      - name: Check NVD API key configuration
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$NVD_API_KEY" ]; then
+            echo "NVD API key ontbreekt."
+            exit 1
+          fi
+          echo "NVD API key is aanwezig."
 
       - name: Scan dependencies with OWASP Dependency-Check
         env:
