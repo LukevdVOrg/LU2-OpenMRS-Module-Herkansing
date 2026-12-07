@@ -135,47 +135,33 @@
 
 						}
 
-						//Toggle Checked Row
-						$j('.dataTables_wrapper tbody tr').live(
-								'click',
-								function() {
-									if($j(this).hasClass('notSelectedFullRow')){
-										var currentTimeLeft = parseInt($j("td:eq(6)",this)[0].innerHTML);
-										var typeDuration = parseInt("${appointment.appointmentType.duration}");
-										var overdueTimeIfSelecting = (currentTimeLeft==0) ? typeDuration: typeDuration-currentTimeLeft;
-										if(!confirm("<spring:message code='appointmentscheduling.Appointment.create.prompt.fullSlot' arguments='"+overdueTimeIfSelecting+"'/> "))
-											return;
-									}
-									var table = $j('#availableTimesTable')
-											.dataTable();
-									var nNodes = table.fnGetNodes();
-									for ( var i = 0; i < nNodes.length; i++) {
-										$j('input:radio', nNodes[i]).attr(
-												'checked', false);
-										if($j(nNodes[i]).hasClass('selectedFullRow')){
-											$j(nNodes[i])
-													.removeClass('selectedFullRow');
-											$j(nNodes[i])
-													.addClass('notSelectedFullRow');
-										}
-										else{
-											$j(nNodes[i])
-													.removeClass('selectedRow');
-											$j(nNodes[i])
-													.addClass('notSelectedRow');
-										}
-									}
-									$j('input:radio', this).attr('checked',
-											true);
-									if($j(this).hasClass('notSelectedFullRow')){
-										$j(this).addClass('selectedFullRow');
-										$j(this).removeClass('notSelectedFullRow');
-									}
-									else{
-										$j(this).addClass('selectedRow');
-										$j(this).removeClass('notSelectedRow');
-									}
-								});
+						// When a time-slot row is clicked, select it for the appointment form.
+						$j('.dataTables_wrapper tbody tr').live('click', function() {
+							// Full slots need confirmation before they can be booked.
+							if ($j(this).hasClass('notSelectedFullRow')) {
+								var currentTimeLeft = parseInt($j("td:eq(7)", this)[0].innerHTML);
+								var typeDuration = parseInt("${appointment.appointmentType.duration}");
+								var overdueTimeIfSelecting = typeDuration - currentTimeLeft;
+								var fullSlotPrompt = "<spring:message code='appointmentscheduling.Appointment.create.prompt.fullSlot'/>";
+								if (!confirm(fullSlotPrompt.replace("{0}", overdueTimeIfSelecting)))
+									return;
+							}
+
+							// Clear the previous choice so only one time slot stays selected.
+							var table = $j('#availableTimesTable').dataTable();
+							var rows = $j(table.fnGetNodes());
+							var selectedFullRows = rows.filter('.selectedFullRow');
+
+							rows.find('input:radio').attr('checked', false);
+							selectedFullRows.removeClass('selectedFullRow').addClass('notSelectedFullRow');
+							rows.not(selectedFullRows).removeClass('selectedRow').addClass('notSelectedRow');
+
+							// Mark the clicked row and its hidden radio button as the selected slot.
+							var selectedRow = $j(this);
+							$j('input:radio', selectedRow).attr('checked', true);
+							selectedRow.filter('.fullSlotRow').addClass('selectedFullRow').removeClass('notSelectedFullRow');
+							selectedRow.not('.fullSlotRow').addClass('selectedRow').removeClass('notSelectedRow');
+						});
 								
 							//Dialog
 							//Configure dialog
@@ -455,7 +441,7 @@
 							</c:forEach>
 							<c:forEach var="slot" items="${fullSlots}">
 								<tr
-									${slot.timeSlotId==appointment.timeSlot.timeSlotId ? 'class="selectedFullRow"' : 'class="notSelectedFullRow"'} />
+									${slot.timeSlotId==appointment.timeSlot.timeSlotId ? 'class="selectedFullRow fullSlotRow"' : 'class="notSelectedFullRow fullSlotRow"'} />
 								<td style="display:none;"><spring:bind path="appointment.timeSlot">
 										<input type="radio" name="${status.expression}"
 											value="${slot.timeSlotId}"
