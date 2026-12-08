@@ -107,7 +107,7 @@ jobs:
           -DnvdApiKey="${NVD_API_KEY}"
           -DnvdApiDelay=6000
           -DfailBuildOnCVSS=7
-        continue-on-error: true
+        # continue-on-error: true //Niet meer nodig omdat de NVD key error is opgelost
 
       - name: Upload dependency scan report
         if: always()
