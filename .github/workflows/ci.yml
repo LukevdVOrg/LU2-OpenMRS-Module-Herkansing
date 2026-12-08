@@ -138,8 +138,7 @@ jobs:
 
       - name: Scan repository for exposed secrets
         id: gitleaks
-        continue-on-error: true
-        run: gitleaks git . --gitleaks-ignore-path .gitleaksignore --redact --report-format json --report-path gitleaks-report.json
+        run: gitleaks git . --redact --report-format json --report-path gitleaks-report.json
 
       - name: Upload Gitleaks report
         if: always()
