@@ -103,7 +103,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: >
           mvn -B -ntp
-          org.owasp:dependency-check-maven:9.2.0:check
+          org.owasp:dependency-check-maven:12.1.0:check
           -DnvdApiKey="${NVD_API_KEY}"
           -DnvdApiDelay=6000
           -DfailBuildOnCVSS=7
