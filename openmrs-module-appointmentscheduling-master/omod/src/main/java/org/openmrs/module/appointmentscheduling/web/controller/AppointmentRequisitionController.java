@@ -5,6 +5,7 @@ import org.apache.commons.logging.LogFactory;
 import org.openmrs.api.context.Context;
 import org.openmrs.module.appointmentscheduling.PatientAppointment;
 import org.openmrs.module.appointmentscheduling.AppointmentRequisition;
+import org.openmrs.module.appointmentscheduling.AppointmentUtils;
 import org.openmrs.module.appointmentscheduling.TimeSlot;
 import org.openmrs.module.appointmentscheduling.api.AppointmentService;
 import org.openmrs.module.appointmentscheduling.exception.TimeSlotFullException;
@@ -32,6 +33,7 @@ public class AppointmentRequisitionController {
     @RequestMapping(method = RequestMethod.POST)
     @ResponseBody
     public AppointmentRequisition createAppointment(@RequestBody AppointmentRequisition appointmentRequisition) throws ParseException {
+        Context.requirePrivilege(AppointmentUtils.PRIV_SCHEDULE_APPOINTMENTS);
         AppointmentService service = Context.getService(AppointmentService.class);
         PatientAppointment appointment = new PatientAppointment();
         appointment.setPatient(Context.getPatientService().getPatientByUuid(appointmentRequisition.getPatient()));
