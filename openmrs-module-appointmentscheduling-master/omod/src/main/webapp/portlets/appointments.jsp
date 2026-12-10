@@ -5,6 +5,7 @@
 <openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Styles/appointmentPortlet_jQueryDatatable.css"/>
 <openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Styles/jQuerySmoothness/jquery-ui-1.9.2.custom.css"/>
 <openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Styles/appointmentPortletStyle.css" />
+<openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Scripts/security.js" />
  <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <script type="text/javascript" src='${pageContext.request.contextPath}/dwr/engine.js'></script>
@@ -108,7 +109,7 @@
 		                </thead>
 								<tbody>
 									<c:forEach var="appointment" items="${model.appointmentList}">
-										<tr ${appointment.appointmentId==param.selectAppointment ? 'class="selectedRow"' : 'class="notSelectedRow"'} title="${appointment.reason}">
+										<tr ${appointment.appointmentId==param.selectAppointment ? 'class="selectedRow"' : 'class="notSelectedRow"'} title="<c:out value="${appointment.reason}" />">
 											<td style="display:none;">
 												<input type="radio" value="${appointment.appointmentId}" ${param.selectAppointment==appointment.appointmentId ? 'checked' : ''} name="selectAppointment" />
 											</td>

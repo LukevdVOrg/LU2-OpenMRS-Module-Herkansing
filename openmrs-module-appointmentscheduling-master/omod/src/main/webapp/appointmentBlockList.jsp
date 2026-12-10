@@ -8,6 +8,7 @@
 <openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Styles/AppointmentBlockStyle.css" />
 <openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Styles/appointmentBlock_jQueryDatatable.css"/>
 <openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Styles/jQuerySmoothness/jquery-ui-1.9.2.custom.css"/>
+<openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Scripts/security.js" />
 <openmrs:htmlInclude 
 	file="/moduleResources/appointmentscheduling/TableTools/media/ZeroClipboard/ZeroClipboard.js" /> 
 <openmrs:htmlInclude
@@ -257,7 +258,7 @@
 							dialogTableContent += '<td> '+time+'</td>';
 							dialogTableContent += '<td> '+type+'</td>';
 							dialogTableContent += '<td> '+phoneNumber+'</td>';
-							dialogTableContent += '<td> '+reason+'</td>';
+							dialogTableContent += '<td> '+escapeHtml(reason)+'</td>';
 						}
 						dialogTableContent += '</tbody>';
 						document.getElementById("deleteDialogHeader").innerHTML = dialogHeader;

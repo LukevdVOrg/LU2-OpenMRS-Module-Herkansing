@@ -15,6 +15,7 @@
 <openmrs:htmlInclude file="/scripts/timepicker/timepicker.js" />
 <openmrs:htmlInclude
 	file="/moduleResources/appointmentscheduling/Styles/jQuerySmoothness/jquery-ui-1.9.2.custom.css" />
+<openmrs:htmlInclude file="/moduleResources/appointmentscheduling/Scripts/security.js" />
 
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <openmrs:require privilege="Manage Provider Schedules" otherwise="/login.htm" redirect="/module/appointmentscheduling/appointmentBlockForm.form" />
@@ -83,7 +84,7 @@
 							dialogTableContent += '<td> '+time+'</td>';
 							dialogTableContent += '<td> '+type+'</td>';
 							dialogTableContent += '<td> '+phoneNumber+'</td>';
-							dialogTableContent += '<td> '+reason+'</td>';
+							dialogTableContent += '<td> '+escapeHtml(reason)+'</td>';
 						}
 						dialogTableContent += '</tbody>';
 						document.getElementById("deleteDialogHeader").innerHTML = dialogHeader;
