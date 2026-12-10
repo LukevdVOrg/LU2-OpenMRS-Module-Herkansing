@@ -1061,7 +1061,7 @@ public interface AppointmentService extends OpenmrsService {
 	 * @return the provider schedule object found with the given uuid, else null.
 	 * <strong>Should</strong> get correct provider schedule
 	 */
-	@Authorized()
+	@Authorized(AppointmentUtils.PRIV_VIEW_PROVIDER_SCHEDULES)
 	ProviderSchedule getProviderScheduleByUuid(String uuid);
 
 	/**

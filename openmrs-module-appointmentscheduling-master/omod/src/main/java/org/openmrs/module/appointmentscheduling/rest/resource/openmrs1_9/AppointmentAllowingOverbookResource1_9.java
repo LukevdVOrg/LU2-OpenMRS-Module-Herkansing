@@ -1,7 +1,9 @@
 package org.openmrs.module.appointmentscheduling.rest.resource.openmrs1_9;
 
 import org.openmrs.module.appointmentscheduling.PatientAppointment;
+import org.openmrs.module.appointmentscheduling.AppointmentUtils;
 import org.openmrs.module.appointmentscheduling.rest.controller.AppointmentRestController;
+import org.openmrs.api.context.Context;
 import org.openmrs.module.webservices.rest.web.RestConstants;
 import org.openmrs.module.webservices.rest.web.annotation.Resource;
 
@@ -11,6 +13,7 @@ public class AppointmentAllowingOverbookResource1_9 extends AppointmentResource1
 
 	@Override
 	public PatientAppointment save(PatientAppointment appointment) {
+		Context.requirePrivilege(AppointmentUtils.PRIV_SQUEEZE_APPOINTMENTS);
 		return save(appointment, true);
 	}
 
