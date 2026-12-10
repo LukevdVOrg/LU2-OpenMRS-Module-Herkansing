@@ -34,6 +34,7 @@ public class AppointmentRequisitionController {
     @ResponseBody
     public AppointmentRequisition createAppointment(@RequestBody AppointmentRequisition appointmentRequisition) throws ParseException {
         Context.requirePrivilege(AppointmentUtils.PRIV_SCHEDULE_APPOINTMENTS);
+        log.info("Appointment creation started by user " + Context.getAuthenticatedUser().getUsername());
         AppointmentService service = Context.getService(AppointmentService.class);
         PatientAppointment appointment = new PatientAppointment();
         appointment.setPatient(Context.getPatientService().getPatientByUuid(appointmentRequisition.getPatient()));
@@ -55,6 +56,7 @@ public class AppointmentRequisitionController {
         AppointmentRequisition error = new AppointmentRequisition("", "error", "appointmentscheduling.Appointment.error.timeSlotFul", "", "", "", "");
         try {
             Context.getService(AppointmentService.class).bookAppointment(appointment, false);
+            log.info("Appointment created by user " + Context.getAuthenticatedUser().getUsername());
             return appointmentRequisition;
         } catch (TimeSlotFullException e) {
             Errors errors = new BindException(appointment, "");
