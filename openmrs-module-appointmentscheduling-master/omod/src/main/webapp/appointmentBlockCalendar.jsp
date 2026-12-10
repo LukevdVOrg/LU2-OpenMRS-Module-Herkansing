@@ -235,17 +235,18 @@
         <div style="margin: 0.5em 0;">
                 <table>
                         <tr>
-                            <td class="formLabel"><spring:message code="appointmentscheduling.AppointmentBlock.column.location"/>: </td>
+							<th scope="row" class="formLabel">
+								<spring:message code="appointmentscheduling.AppointmentBlock.column.location"/>:
+							</th>
                             <td><openmrs_tag:locationField formFieldName="locationId" initialValue="${chosenLocation}" optionHeader="[blank]"/></td>
                         </tr>
                         <tr>
+							<th scope="row" class="formLabel">
+								<spring:message code="appointmentscheduling.AppointmentBlock.filters.provider"/>:
+							</th>
                             <td class="formLabel"><spring:message code="appointmentscheduling.AppointmentBlock.filters.provider"/>: </td>
    							<td>
 	   							<select name="providerSelect" id="providerSelect">
-									<option value="" ${null==chosenProvider ? 'selected' : ''}>
-										(<spring:message
-											code="appointmentscheduling.AppointmentBlock.filters.providerNotSpecified" />)
-									</option>
 									<c:forEach var="provider" items="${providerList}">
 										<option value="${provider.providerId}"
 											${provider.providerId==chosenProvider ? 'selected' : ''}><c:out value="${provider.name}"/></option>
@@ -254,6 +255,9 @@
 							</td>
                         </tr>
                         <tr>
+                            <th scope="row" class="formLabel">
+								<spring:message code="appointmentscheduling.AppointmentBlock.filters.type"/>:
+							</th>
                             <td class="formLabel"><spring:message code="appointmentscheduling.AppointmentBlock.filters.type"/>: </td>
    							<td>
 	   							<select name="appointmentTypeSelect" id="appointmentTypeSelect">
@@ -269,7 +273,9 @@
 							</td>
                         </tr>
 						<tr>
-                            <td class="formLabel"><spring:message code="appointmentscheduling.AppointmentBlock.filters.view"/>: </td>
+                            <th scope="row" class="formLabel">
+								<spring:message code="appointmentscheduling.AppointmentBlock.filters.view"/>:
+							</th>
    							<td>
 	   							<select name="viewSelect" id="viewSelect">
 									<option value="tableView"><spring:message code="appointmentscheduling.AppointmentBlock.tableView"/></option>
