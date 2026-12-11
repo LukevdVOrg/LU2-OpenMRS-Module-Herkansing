@@ -292,110 +292,198 @@
 <form method="post" name="appointmentBlockForm">
 	<fieldset>
 		<table id="appointmentBlockFormTable">
-			<tr>
-			<tr class="boxHeader steps"><td colspan="3"><spring:message code="appointmentscheduling.AppointmentBlock.steps.selectClinician"/></td></tr>
-				<td><spring:bind path="appointmentBlock.provider">
-					<select name="${status.expression}" id="providerSelect">
-					<c:forEach items="${providerList}" var="provider">
-						<option value="${provider.providerId}" <c:if test="${provider.providerId == status.value}">selected="selected"</c:if>><c:out value="${provider.name}"/></option>
-					</c:forEach>
-					</select>
-				</td>
-				<td>
-				<c:if test="${status.errorMessage != ''}"><span class="error">${status.errorMessage}</span></c:if>    
-				</td>       
-				</spring:bind>
-				
-			</tr>
-			<tr class="boxHeader steps"><td colspan="3"><spring:message code="appointmentscheduling.AppointmentBlock.steps.selectLocation"/></td></tr>
-			<tr>
-				<td><spring:bind path="appointmentBlock.location">
-              			      <openmrs_tag:locationField formFieldName="location" initialValue="${status.value}"/>
-           			         </td>
-           			         <td></td>
-              			      <td>
-              			      <c:if test="${status.errorMessage != ''}"><span class="error">${status.errorMessage}</span></c:if>
-             			       </spring:bind>
-          				     </td>
-			</tr>
-			<tr class="boxHeader steps"><td colspan="3"><spring:message code="appointmentscheduling.AppointmentBlock.steps.selectAppointmentTypes"/></td></tr>
-			<tr>
-				<td>
-					<fieldset align="center"><legend><spring:message code="appointmentscheduling.AppointmentBlock.availableTypes"/></legend>
-					<select multiple name="appointmentTypeSelect" ondblclick="updateAppointmentTypes(true)"
-						id="appointmentTypeSelect">
-							<c:forEach var="appointmentType" items="${appointmentTypeList}">
-							<option value="${appointmentType.appointmentTypeId}"><c:out value="${appointmentType.name}"/></option>
-							</c:forEach>
+    <tr class="boxHeader steps">
+        <th colspan="3" scope="colgroup">
+            <spring:message code="appointmentscheduling.AppointmentBlock.steps.selectClinician"/>
+        </th>
+    </tr>
+    <tr>
+        <td>
+            <spring:bind path="appointmentBlock.provider">
+                <label for="providerSelect">Provider:</label>
+                <select name="${status.expression}" id="providerSelect">
+                    <c:forEach items="${providerList}" var="provider">
+                        <option value="${provider.providerId}" <c:if test="${provider.providerId == status.value}">selected="selected"</c:if>>
+                            <c:out value="${provider.name}"/>
+                        </option>
+                    </c:forEach>
+                </select>
+            </spring:bind>
+        </td>
+        <td>
+            <c:if test="${status.errorMessage != ''}">
+                <span class="error">${status.errorMessage}</span>
+            </c:if>
+        </td>
+    </tr>
 
-						</select></fieldset>
-				</td>
-				<td>
-				<table>
-				<tr><td align="center"><input type="button" class="appointmentBlockButton" id="addButton" value="->" onClick="updateAppointmentTypes(true)"></td></tr>
-				<tr><td align="center"><input type="button" class="appointmentBlockButton" id="removeButton" value="<-" onClick="updateAppointmentTypes(false)"></td></tr>
-				</table>
-				</td>
-				<td>
+    <tr class="boxHeader steps">
+        <th colspan="3" scope="colgroup">
+            <spring:message code="appointmentscheduling.AppointmentBlock.steps.selectLocation"/>
+        </th>
+    </tr>
+    <tr>
+        <td>
+            <spring:bind path="appointmentBlock.location">
+                <openmrs_tag:locationField formFieldName="location" initialValue="${status.value}"/>
+                <c:if test="${status.errorMessage != ''}">
+                    <span class="error">${status.errorMessage}</span>
+                </c:if>
+            </spring:bind>
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
 
-				<spring:bind path="appointmentBlock.types">
-				<fieldset align="center"><legend><spring:message code="appointmentscheduling.AppointmentBlock.chosenTypes"/></legend>
-				<select multiple name="${status.expression}" ondblclick="updateAppointmentTypes(false)" id="currentAppointmentTypes">
-						<c:forEach var="appointmentType" items="${appointmentBlock.types}">
-							<option value="${appointmentType.appointmentTypeId}"
-								${param.appointmentTypeSelect==appointmentType.appointmentTypeId ? 'selected' : ''}><c:out value="${appointmentType.name}"/></option>
-						</c:forEach>
-				</select>
-				</fieldset>
-				<c:if test="${status.errorMessage != ''}"><span class="error">${status.errorMessage}</span></c:if>
-				</spring:bind>
+    <tr class="boxHeader steps">
+        <th colspan="3" scope="colgroup">
+            <spring:message code="appointmentscheduling.AppointmentBlock.steps.selectAppointmentTypes"/>
+        </th>
+    </tr>
+    <tr>
+        <td>
+            <fieldset align="center">
+                <legend>
+                    <spring:message code="appointmentscheduling.AppointmentBlock.availableTypes"/>
+                </legend>
+                <label for="appointmentTypeSelect">
+                    <spring:message code="appointmentscheduling.AppointmentBlock.availableTypes"/>
+                </label>
+                <select multiple name="appointmentTypeSelect"
+                        ondblclick="updateAppointmentTypes(true)"
+                        id="appointmentTypeSelect">
+                    <c:forEach var="appointmentType" items="${appointmentTypeList}">
+                        <option value="${appointmentType.appointmentTypeId}">
+                            <c:out value="${appointmentType.name}"/>
+                        </option>
+                    </c:forEach>
+                </select>
+            </fieldset>
+        </td>
+        <td>
+            <div>
+                <input type="button" class="appointmentBlockButton"
+                       id="addButton" value="->"
+                       aria-label="Add appointment type"
+                       onclick="updateAppointmentTypes(true)"/>
+                <input type="button" class="appointmentBlockButton"
+                       id="removeButton" value="<-"
+                       aria-label="Remove appointment type"
+                       onclick="updateAppointmentTypes(false)"/>
+            </div>
+        </td>
+        <td>
+            <spring:bind path="appointmentBlock.types">
+                <fieldset align="center">
+                    <legend>
+                        <spring:message code="appointmentscheduling.AppointmentBlock.chosenTypes"/>
+                    </legend>
+                    <label for="currentAppointmentTypes">
+                        <spring:message code="appointmentscheduling.AppointmentBlock.chosenTypes"/>
+                    </label>
+                    <select multiple name="${status.expression}"
+                            ondblclick="updateAppointmentTypes(false)"
+                            id="currentAppointmentTypes">
+                        <c:forEach var="appointmentType" items="${appointmentBlock.types}">
+                            <option value="${appointmentType.appointmentTypeId}"
+                                ${param.appointmentTypeSelect==appointmentType.appointmentTypeId ? 'selected' : ''}>
+                                <c:out value="${appointmentType.name}"/>
+                            </option>
+                        </c:forEach>
+                    </select>
+                </fieldset>
+                <c:if test="${status.errorMessage != ''}">
+                    <span class="error">${status.errorMessage}</span>
+                </c:if>
+            </spring:bind>
+        </td>
+    </tr>
 
-				</td>
-			</tr>
-			<tr></tr>
+    <tr class="boxHeader steps">
+        <th colspan="3" scope="colgroup">
+            <spring:message code="appointmentscheduling.AppointmentBlock.steps.selectTimeInterval"/>
+        </th>
+    </tr>
+    <tr>
+        <td>
+            <spring:bind path="appointmentBlock.startDate">
+                <fieldset align="center">
+                    <legend>
+                        <spring:message code="appointmentscheduling.AppointmentBlock.startDate"/>
+                    </legend>
+                    <label for="startDate">
+                        <spring:message code="appointmentscheduling.AppointmentBlock.startDate"/>
+                    </label>
+                    <input type="text" name="startDate" id="startDate"
+                           size="16" value="${status.value}"
+                           onfocus="showDateTimePicker(this)"/>
+                    <img src="${pageContext.request.contextPath}/moduleResources/appointmentscheduling/Images/calendarIcon.png"
+                         class="calendarIcon" alt=""
+                         onclick="document.getElementById('startDate').focus();"/>
+                </fieldset>
+                <c:if test="${status.errorMessage != ''}">
+                    <span class="error">${status.errorMessage}</span>
+                </c:if>
+            </spring:bind>
+        </td>
+        <td></td>
+        <td>
+            <spring:bind path="appointmentBlock.endDate">
+                <fieldset align="center">
+                    <legend>
+                        <spring:message code="appointmentscheduling.AppointmentBlock.endDate"/>
+                    </legend>
+                    <label for="endDate">
+                        <spring:message code="appointmentscheduling.AppointmentBlock.endDate"/>
+                    </label>
+                    <input type="text" name="endDate" id="endDate"
+                           size="16" value="${status.value}"
+                           onfocus="updateToDate(this)"/>
+                    <img src="${pageContext.request.contextPath}/moduleResources/appointmentscheduling/Images/calendarIcon.png"
+                         class="calendarIcon" alt=""
+                         onclick="document.getElementById('endDate').focus();"/>
+                </fieldset>
+                <c:if test="${status.errorMessage != ''}">
+                    <span class="error">${status.errorMessage}</span>
+                </c:if>
+            </spring:bind>
+        </td>
+    </tr>
 
-			<tr class="boxHeader steps"><td colspan="3"><spring:message code="appointmentscheduling.AppointmentBlock.steps.selectTimeInterval"/></td></tr>
-		
-			<tr>
-				<td>
-					<spring:bind path="appointmentBlock.startDate">
-                    <fieldset align="center"><legend><spring:message code="appointmentscheduling.AppointmentBlock.startDate"/></legend>
-					<input type="text" name="startDate" id="startDate" size="16" value="${status.value}"
-					onfocus="showDateTimePicker(this)"/> <img
-					src="${pageContext.request.contextPath}/moduleResources/appointmentscheduling/Images/calendarIcon.png"
-					class="calendarIcon" alt=""
-					onClick="document.getElementById('startDate').focus();" />
-					</fieldset>
-					<c:if test="${status.errorMessage != ''}"><span class="error">${status.errorMessage}</span></c:if>
-					</spring:bind>
-				</td>
-				<td></td>
-				<td>
-					<spring:bind path="appointmentBlock.endDate">
-                    <fieldset align="center"><legend><spring:message code="appointmentscheduling.AppointmentBlock.endDate"/></legend>
-					<input type="text" name="endDate" id="endDate" size="16" value="${status.value}"
-					onfocus="updateToDate(this)" /> <img
-					src="${pageContext.request.contextPath}/moduleResources/appointmentscheduling/Images/calendarIcon.png"
-					class="calendarIcon" alt=""
-					onClick="document.getElementById('endDate').focus();" />
-                    </fieldset>
-					<c:if test="${status.errorMessage != ''}"><span class="error">${status.errorMessage}</span></c:if>
-					</spring:bind>
-				</td>
-			</tr>
-			<tr class="boxHeader steps"><td colspan="3"><spring:message code="appointmentscheduling.AppointmentBlock.steps.defineTimeSlotLength"/></td></tr>
-			<tr>
-				<td><input type="text" name="timeSlotLength" id="timeSlotLength" value="${timeSlotLength}" size="8" />
-				<spring:message code="appointmentscheduling.AppointmentBlock.minutes"/></td>
-			</tr>		
-			<tr>
-				<td><input type="submit" class="appointmentBlockButton" onClick="selectAllTypes()" value="<spring:message code="appointmentscheduling.AppointmentBlock.save"/>" name="save"></td>
-				<td></td>
-				<c:if test="${not empty appointmentBlock.appointmentBlockId}">
-				<td align="right"><input type="button" id="deleteBtn" class="appointmentBlockButton" value="<spring:message code="appointmentscheduling.AppointmentBlock.delete"/>" onclick="deleteFuncionality(this, event)"> </td>
-				</c:if>
-			</tr>
-		</table>
+    <tr class="boxHeader steps">
+        <th colspan="3" scope="colgroup">
+            <spring:message code="appointmentscheduling.AppointmentBlock.steps.defineTimeSlotLength"/>
+        </th>
+    </tr>
+    <tr>
+        <td>
+            <label for="timeSlotLength">
+                <spring:message code="appointmentscheduling.AppointmentBlock.steps.defineTimeSlotLength"/>
+            </label>
+            <input type="text" name="timeSlotLength" id="timeSlotLength"
+                   value="${timeSlotLength}" size="8"/>
+            <spring:message code="appointmentscheduling.AppointmentBlock.minutes"/>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <input type="submit" class="appointmentBlockButton"
+                   onclick="selectAllTypes()"
+                   value="<spring:message code="appointmentscheduling.AppointmentBlock.save"/>"
+                   name="save"/>
+        </td>
+        <td></td>
+        <c:if test="${not empty appointmentBlock.appointmentBlockId}">
+            <td align="right">
+                <input type="button" id="deleteBtn"
+                       class="appointmentBlockButton"
+                       value="<spring:message code="appointmentscheduling.AppointmentBlock.delete"/>"
+                       onclick="deleteFuncionality(this, event)"/>
+            </td>
+        </c:if>
+    </tr>
+</table>
 	</fieldset>
 		<input type="hidden" name="emptyTypes" id="emptyTypes" value="no" />
 		<input type="hidden" name="action" id="action" value="<c:out value="${action}"/>" />
