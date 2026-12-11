@@ -2,6 +2,7 @@ package org.openmrs.module.appointmentscheduling.web.controller;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.openmrs.api.APIException;
 import org.openmrs.api.context.Context;
 import org.openmrs.module.appointmentscheduling.PatientAppointment;
 import org.openmrs.module.appointmentscheduling.AppointmentRequisition;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpServletResponse;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -32,8 +34,14 @@ public class AppointmentRequisitionController {
 
     @RequestMapping(method = RequestMethod.POST)
     @ResponseBody
-    public AppointmentRequisition createAppointment(@RequestBody AppointmentRequisition appointmentRequisition) throws ParseException {
-        Context.requirePrivilege(AppointmentUtils.PRIV_SCHEDULE_APPOINTMENTS);
+    public AppointmentRequisition createAppointment(@RequestBody AppointmentRequisition appointmentRequisition,
+                                                    HttpServletResponse response) throws ParseException {
+        try {
+            Context.requirePrivilege(AppointmentUtils.PRIV_SCHEDULE_APPOINTMENTS);
+        } catch (APIException e) {
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            throw e;
+        }
         log.warn("AUDIT Appointment creation started by user " + Context.getAuthenticatedUser().getUsername());
         AppointmentService service = Context.getService(AppointmentService.class);
         PatientAppointment appointment = new PatientAppointment();
