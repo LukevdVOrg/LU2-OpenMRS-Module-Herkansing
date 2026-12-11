@@ -399,7 +399,7 @@ public class AppointmentServiceImpl extends BaseOpenmrsService implements Appoin
 			throws APIException {
 		ValidateUtil.validate(appointment);
 		PatientAppointment savedAppointment = (PatientAppointment) getAppointmentDAO().saveOrUpdate(appointment);
-		log.info("Appointment saved: " + savedAppointment.getUuid());
+		log.warn("AUDIT Appointment saved: " + savedAppointment.getUuid());
 		return savedAppointment;
 	}
 
@@ -407,7 +407,7 @@ public class AppointmentServiceImpl extends BaseOpenmrsService implements Appoin
 	@Transactional
 	public PatientAppointment voidPatientAppointment(PatientAppointment appointment, String reason) {
 		PatientAppointment voidedAppointment = savePatientAppointment(appointment);
-		log.info("Appointment voided: " + voidedAppointment.getUuid());
+		log.warn("AUDIT Appointment voided: " + voidedAppointment.getUuid());
 		return voidedAppointment;
 	}
 
@@ -415,7 +415,7 @@ public class AppointmentServiceImpl extends BaseOpenmrsService implements Appoin
 	@Transactional
 	public PatientAppointment unvoidPatientAppointment(PatientAppointment appointment) {
 		PatientAppointment unvoidedAppointment = savePatientAppointment(appointment);
-		log.info("Appointment unvoided: " + unvoidedAppointment.getUuid());
+		log.warn("AUDIT Appointment unvoided: " + unvoidedAppointment.getUuid());
 		return unvoidedAppointment;
 	}
 
@@ -424,7 +424,7 @@ public class AppointmentServiceImpl extends BaseOpenmrsService implements Appoin
 	public void purgePatientAppointment(PatientAppointment appointment) {
 		getAppointmentStatusHistoryDAO().purgeHistoryBy(appointment);
 		getAppointmentDAO().delete(appointment);
-		log.info("Appointment permanently deleted: " + appointment.getUuid());
+		log.warn("AUDIT Appointment permanently deleted: " + appointment.getUuid());
 	}
 
 	@Override
@@ -1244,7 +1244,7 @@ public class AppointmentServiceImpl extends BaseOpenmrsService implements Appoin
 	public ProviderSchedule saveProviderSchedule(ProviderSchedule providerSchedule) throws APIException {
 		ValidateUtil.validate(providerSchedule);
 		ProviderSchedule savedSchedule = (ProviderSchedule) getProviderScheduleDAO().saveOrUpdate(providerSchedule);
-		log.info("Provider schedule saved: " + savedSchedule.getUuid());
+		log.warn("AUDIT Provider schedule saved: " + savedSchedule.getUuid());
 		return savedSchedule;
 	}
 
@@ -1253,14 +1253,14 @@ public class AppointmentServiceImpl extends BaseOpenmrsService implements Appoin
 		providerSchedule.setVoided(true);
 		providerSchedule.setVoidReason(reason);
 		ProviderSchedule voidedSchedule = (ProviderSchedule) getProviderScheduleDAO().saveOrUpdate(providerSchedule);
-		log.info("Provider schedule voided: " + voidedSchedule.getUuid());
+		log.warn("AUDIT Provider schedule voided: " + voidedSchedule.getUuid());
 		return voidedSchedule;
 	}
 
 	@Override
 	public void purgeProviderSchedule(ProviderSchedule providerSchedule) {
 		getProviderScheduleDAO().delete(providerSchedule);
-		log.info("Provider schedule permanently deleted: " + providerSchedule.getUuid());
+		log.warn("AUDIT Provider schedule permanently deleted: " + providerSchedule.getUuid());
 	}
 
 	@Override
