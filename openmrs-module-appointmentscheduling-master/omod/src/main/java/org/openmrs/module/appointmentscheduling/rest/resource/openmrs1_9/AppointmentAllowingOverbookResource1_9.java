@@ -18,7 +18,7 @@ public class AppointmentAllowingOverbookResource1_9 extends AppointmentResource1
 	@Override
 	public PatientAppointment save(PatientAppointment appointment) {
 		Context.requirePrivilege(AppointmentUtils.PRIV_SQUEEZE_APPOINTMENTS);
-		log.info("Appointment overbooking authorized for user "
+		log.warn("AUDIT Appointment overbooking authorized for user "
 				+ Context.getAuthenticatedUser().getUsername());
 		return save(appointment, true);
 	}
