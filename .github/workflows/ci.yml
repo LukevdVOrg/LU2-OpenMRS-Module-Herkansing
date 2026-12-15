@@ -98,17 +98,16 @@ jobs:
           fi
           echo "NVD API key is aanwezig."
 
-      - name: Scan dependencies with OWASP Dependency-Check
+            - name: Scan dependencies with OWASP Dependency-Check
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-          OSS_INDEX_USERNAME: ${{ secrets.OSS_INDEX_USERNAME }}
-          OSS_INDEX_PASSWORD: ${{ secrets.OSS_INDEX_PASSWORD }}
+          SONATYPE_GUIDE_TOKEN: ${{ secrets.SONATYPE_GUIDE_TOKEN }}
         run: >
           mvn -B -ntp
           org.owasp:dependency-check-maven:12.1.0:check
           -DnvdApiKey="${NVD_API_KEY}"
-          -DossIndexUsername="${OSS_INDEX_USERNAME}"
-          -DossIndexPassword="${OSS_INDEX_PASSWORD}"
+          -DossIndexPasswordEnvironmentVariable=SONATYPE_GUIDE_TOKEN
+          -DossIndexAnalyzerUrl=https://api.guide.sonatype.com
           -DnvdApiDelay=6000
           -DfailBuildOnCVSS=7
           -DskipProvidedScope=true
