@@ -133,7 +133,7 @@ jobs:
       - name: Install Gitleaks
         run: |
           VERSION=8.24.2
-          curl -sSfL \
+          curl --proto "=https" -sSfL \
             "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" \
             -o gitleaks.tar.gz
           tar -xzf gitleaks.tar.gz gitleaks
