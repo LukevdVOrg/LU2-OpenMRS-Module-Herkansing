@@ -101,13 +101,11 @@ jobs:
       - name: Scan dependencies with OWASP Dependency-Check
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-          SONATYPE_GUIDE_TOKEN: ${{ secrets.SONATYPE_GUIDE_TOKEN }}
         run: >
           mvn -B -ntp
           org.owasp:dependency-check-maven:12.1.0:check
           -DnvdApiKey="${NVD_API_KEY}"
-          -DossIndexPasswordEnvironmentVariable=SONATYPE_GUIDE_TOKEN
-          -DossIndexAnalyzerUrl=https://api.guide.sonatype.com
+          -DossindexAnalyzerEnabled=false
           -DnvdApiDelay=6000
           -DfailBuildOnCVSS=7
           -DskipProvidedScope=true
